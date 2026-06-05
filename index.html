@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Helios Control Surface is a cinematic, zero-dependency mission-control interface built with HTML, CSS, and JavaScript."
+    />
+    <meta name="theme-color" content="#0a0d10" />
+    <title>Helios Control Surface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+
+    <main class="shell">
+      <nav class="topbar" aria-label="Primary">
+        <a class="brand" href="#hero" aria-label="Helios home">
+          <span class="brand-mark"></span>
+          <span>Helios</span>
+        </a>
+        <div class="nav-links">
+          <a href="#signals">Signals</a>
+          <a href="#systems">Systems</a>
+          <a href="#briefing">Briefing</a>
+        </div>
+        <button class="signal-button" data-open-command>Open Command</button>
+      </nav>
+
+      <section id="hero" class="hero section-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Orbital Intelligence Interface</p>
+          <h1>Mission control for people who ship before the horizon moves.</h1>
+          <p class="lede">
+            Helios turns status, risk, telemetry, and intent into one cinematic
+            surface: fast enough for operators, polished enough for a launch room.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#systems">Explore Systems</a>
+            <button class="secondary-action" data-open-command>Run Scenario</button>
+          </div>
+        </div>
+
+        <aside class="mission-card tilt-card" aria-label="Current mission status">
+          <div class="mission-ring" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="mission-card-top">
+            <p>Live Orbit</p>
+            <strong>Nominal</strong>
+          </div>
+          <div class="mission-metric">
+            <span data-count-to="98">0</span><small>%</small>
+          </div>
+          <p class="mission-note">
+            Navigation confidence across launch, deploy, and recovery windows.
+          </p>
+          <div class="telemetry-lines">
+            <i style="--level: 78%"></i>
+            <i style="--level: 92%"></i>
+            <i style="--level: 64%"></i>
+            <i style="--level: 88%"></i>
+          </div>
+        </aside>
+      </section>
+
+      <section id="signals" class="signal-strip" aria-label="Signal metrics">
+        <article>
+          <span data-count-to="142">0</span>
+          <p>tracked anomalies</p>
+        </article>
+        <article>
+          <span data-count-to="31">0</span>
+          <p>active vectors</p>
+        </article>
+        <article>
+          <span data-count-to="6">0</span>
+          <p>critical windows</p>
+        </article>
+        <article>
+          <span data-count-to="99">0</span>
+          <p>uptime score</p>
+        </article>
+      </section>
+
+      <section id="systems" class="systems">
+        <div class="section-heading">
+          <p class="eyebrow">Systems Layer</p>
+          <h2>Everything important gets a shape, rhythm, and threshold.</h2>
+        </div>
+        <div class="system-grid">
+          <article class="system-card tilt-card">
+            <div class="system-icon">01</div>
+            <h3>Signal Weaving</h3>
+            <p>Blend noisy event streams into legible operational arcs.</p>
+          </article>
+          <article class="system-card tilt-card featured-card">
+            <div class="system-icon">02</div>
+            <h3>Risk Heat</h3>
+            <p>Expose fragile moments before they become expensive moments.</p>
+          </article>
+          <article class="system-card tilt-card">
+            <div class="system-icon">03</div>
+            <h3>Decision Trails</h3>
+            <p>Keep human judgment visible across teams, shifts, and time zones.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="briefing" class="briefing section-grid">
+        <div class="briefing-panel">
+          <p class="eyebrow">Operator Briefing</p>
+          <h2>The interface that refuses to whisper when the system starts moving.</h2>
+          <p>
+            Built as a portfolio-grade example: animated, responsive, accessible,
+            and deployable as static files. No framework tax. No sleepy dashboard
+            templates. Just a sharp little control surface with a pulse.
+          </p>
+        </div>
+        <div class="timeline" aria-label="Mission timeline">
+          <div class="timeline-item">
+            <span>00:00</span>
+            <p>Telemetry stream locked</p>
+          </div>
+          <div class="timeline-item">
+            <span>00:18</span>
+            <p>Risk band compressed</p>
+          </div>
+          <div class="timeline-item">
+            <span>00:42</span>
+            <p>Operator path confirmed</p>
+          </div>
+          <div class="timeline-item">
+            <span>01:00</span>
+            <p>Launch surface released</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="command-dialog" id="commandDialog" aria-labelledby="commandTitle">
+      <div class="command-shell">
+        <div class="command-header">
+          <div>
+            <p class="eyebrow">Command Palette</p>
+            <h2 id="commandTitle">Run a mission scenario</h2>
+          </div>
+          <button class="icon-button" data-close-command aria-label="Close command palette">×</button>
+        </div>
+        <div class="command-feed" data-command-feed></div>
+        <button class="primary-action full-width" data-run-sequence>Execute Sequence</button>
+      </div>
+    </dialog>
+
+    <script src="src/main.js" type="module"></script>
+  </body>
+</html>

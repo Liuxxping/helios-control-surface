@@ -1,0 +1,19 @@
+{
+  "name": "helios-control-surface",
+  "version": "1.0.0",
+  "description": "A cinematic zero-dependency mission control interface for GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "check": "node --check src/main.js"
+  },
+  "keywords": [
+    "creative-coding",
+    "frontend",
+    "dashboard",
+    "canvas",
+    "github-pages"
+  ],
+  "author": "",
+  "license": "MIT"
+}
